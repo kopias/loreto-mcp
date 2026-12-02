@@ -170,7 +170,7 @@ def test_every_site_agent_is_accepted():
     def down(url, headers=None, timeout=None):
         raise server.httpx.ConnectError("offline")
     server.httpx.get = down
-    assert set(server._agent_ids()) >= {"claude-code", "codex", "cursor", "hermes", "deepseek", "antigravity", "copilot"}
+    assert set(server._agent_ids()) >= {"claude-code", "pi", "cursor", "hermes", "deepseek", "antigravity", "copilot"}
     out = fn(server.read_repo)("github.com/acme/w", agent="not-an-agent")
     assert out.startswith("Error: agent must be one of") and "copilot" in out
 
@@ -216,8 +216,8 @@ def test_model_harness_list_and_install():
     assert seen["params"] == {"dial": "defend"}, "a mode's plain name maps to its key"
     assert "no harness" in fn(server.get_model_harness)("nope", "claude-code", "defend", d)
     assert fn(server.get_model_harness)("glm-5.3-flash", "cursor", "defend", d).startswith("Error: agent")
-    assert fn(server.get_model_harness)("glm-5.3-flash", "codex", "fast", d).startswith("Error: mode")
-    assert fn(server.get_model_harness)("../etc", "codex", "defend", d).startswith("Error: give a model id")
+    assert fn(server.get_model_harness)("glm-5.3-flash", "pi", "fast", d).startswith("Error: mode")
+    assert fn(server.get_model_harness)("../etc", "pi", "defend", d).startswith("Error: give a model id")
 
 
 if __name__ == "__main__":

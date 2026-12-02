@@ -12,7 +12,7 @@ finds what a coding agent gets wrong there:
 plus the conventions nobody wrote down (where code goes, how big a change is, what
 changes together). It writes them into the files the agent loads: a root file
 (CLAUDE.md / AGENTS.md), a conventions skill with guard-rail scripts, a reviewer,
-and six references. Claude Code, Codex, Muse Code, OpenCode, Hermes, Cursor,
+and six references. Claude Code, Pi, Muse Code, OpenCode, Hermes, Cursor,
 DeepSeek Harness, Antigravity and GitHub Copilot.
 
 The flow, as tools:
@@ -26,7 +26,7 @@ The flow, as tools:
 Free, for the model you run (https://loreto.io/harnesses):
 
     list_model_harnesses   the open-weight models with a free harness
-    get_model_harness      install one: fits Claude Code, OpenCode, Codex, Hermes or
+    get_model_harness      install one: fits Claude Code, OpenCode, Pi, Hermes or
                            DeepSeek to that model's known problems
 
 And, on your machine, through Gitology (https://loreto.io/gitology):
@@ -83,7 +83,7 @@ _KEY = os.environ.get("LORETO_API_KEY", "").strip()
 STATE = Path(os.environ.get("LORETO_STATE", str(Path.home() / ".config" / "loreto" / "mcp.json")))
 
 # the site's list (GET /api/timeline/harnesses) is the truth; this is the fallback when it can't be reached
-AGENTS = ("claude-code", "codex", "muse-code", "opencode", "hermes", "cursor", "deepseek", "antigravity", "copilot")
+AGENTS = ("claude-code", "pi", "muse-code", "opencode", "hermes", "cursor", "deepseek", "antigravity", "copilot")
 FILES = ("root", "skill", "reviewer", "conventions", "hotspots", "coupling", "reverts")
 ROOT_FILES = {"CLAUDE.md", "AGENTS.md"}
 SIDE_FILES = {"README.md", "evidence.json"}
@@ -100,7 +100,7 @@ mcp = FastMCP(
         to reuse, deprecated code still in use, duplication worth simplifying, and the
         conventions nobody wrote down, then writes them into files the agent loads (root
         file, conventions skill with guard-rail scripts, reviewer, six references) for
-        Claude Code, Codex, Muse Code, OpenCode, Hermes, Cursor, DeepSeek Harness,
+        Claude Code, Pi, Muse Code, OpenCode, Hermes, Cursor, DeepSeek Harness,
         Antigravity or GitHub Copilot.
 
         1. read_repo(repo, agent) — free. Shows what the history says and the files the
@@ -249,7 +249,7 @@ def read_repo(repo: str, agent: str = "claude-code") -> str:
 
     Args:
         repo: A GitHub repository, as a URL or owner/name.
-        agent: One of claude-code, codex, muse-code, opencode, hermes, cursor, deepseek,
+        agent: One of claude-code, pi, muse-code, opencode, hermes, cursor, deepseek,
                antigravity, copilot (list_agents shows where each reads its files).
     """
     url = _repo_url(repo)
@@ -562,7 +562,7 @@ def plan_change(request: str, path: str = ".", name: str = "") -> str:
 
 # ── free model harnesses: fit the agent to the model you run ─────────────────
 
-MODEL_AGENTS = ("claude-code", "opencode", "codex", "hermes", "deepseek")
+MODEL_AGENTS = ("claude-code", "opencode", "pi", "hermes", "deepseek")
 MODES = {"economy": "Quick fixes", "balanced": "Everyday", "attack": "Hard problems", "defend": "Careful changes"}
 
 
@@ -606,7 +606,7 @@ def get_model_harness(model: str, agent: str = "claude-code", mode: str = "balan
     Free, no account. Re-running updates it; your own root file and settings are kept.
 
     model: an id from list_model_harnesses, e.g. "glm-5.3-flash"
-    agent: claude-code, opencode, codex, hermes or deepseek
+    agent: claude-code, opencode, pi, hermes or deepseek
     mode:  economy (Quick fixes), balanced (Everyday), attack (Hard problems) or defend (Careful changes)
     build: optional, the Hugging Face id of the exact build you serve, e.g. "unsloth/Qwen3.8-27B-GGUF"
     """

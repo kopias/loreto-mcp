@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/kopias/loreto-mcp/main/assets/banner-harness.png" alt="Stop babysitting your open model. Open models loop, stall, and say done too soon; a harness tuned to the model breaks the loop, keeps it moving, and holds it to your checks. npx loreto add qwen3.8-27b --agent opencode. For Hermes, OpenCode, Claude Code, Codex and DeepSeek. Qwen3.8 27B is known for thinking for an hour and writing nothing; its harness is built for a first edit sooner, for fewer tokens." width="100%">
+  <img src="https://raw.githubusercontent.com/kopias/loreto-mcp/main/assets/banner-harness-pi.png" alt="Stop babysitting your open model. Open models loop, stall, and say done too soon; a harness tuned to the model breaks the loop, keeps it moving, and holds it to your checks. npx loreto add qwen3.8-27b --agent opencode. For Hermes, OpenCode, Claude Code, Pi and DeepSeek. Qwen3.8 27B is known for thinking for an hour and writing nothing; its harness is built for a first edit sooner, for fewer tokens." width="100%">
 </p>
 
 <p align="center">
@@ -21,13 +21,13 @@ Loreto writes a harness for **one model in one coding agent**, from that model's
 npx loreto add qwen3.8-27b --agent opencode
 ```
 
-Free, no account, no key. **69 open models** (Qwen, Gemma, DeepSeek, GLM, gpt-oss, Nemotron, Mistral, MiniMax, Kimi, MiMo, Granite, Step and more) in **Hermes, OpenCode, Claude Code, Codex and DeepSeek's harness**.
+Free, no account, no key. **69 open models** (Qwen, Gemma, DeepSeek, GLM, gpt-oss, Nemotron, Mistral, MiniMax, Kimi, MiMo, Granite, Step and more) in **Hermes, OpenCode, Claude Code, Pi and DeepSeek's harness**.
 
 ## What it changes
 
 | The model… | The harness… | How |
 |---|---|---|
-| **loops**: reads the same file again, retries the same search | **breaks the loop** | In Claude Code, Codex and Hermes, `loop_guard.py` blocks an identical call repeated with no edit in between, and a long run of reading with nothing written. In OpenCode, which has no such hook, the steps are capped. |
+| **loops**: reads the same file again, retries the same search | **breaks the loop** | In Claude Code, OpenCode, Pi and Hermes, `loop_guard.py` blocks an identical call repeated with no edit in between, and a long run of reading with nothing written. OpenCode and Pi run it through a plugin the harness ships; in DeepSeek's harness the steps are capped. |
 | **stalls**: thinks for an hour, re-checks a plan it already has | **keeps it moving** | The reasoning effort and sampling its template and card actually accept, a server thinking budget, and a rule: check a plan once, then make the first edit. |
 | **says "done" too soon** | **holds it to your checks** | `gates.py` runs the checks you already have (parse, types, tests) and the agent must show the output. A skipped check is not a pass. |
 
@@ -72,7 +72,7 @@ npx loreto add qwen3.8-27b --agent opencode            # install its harness
 npx loreto add gemma-4-31b --agent hermes --mode defend
 ```
 
-- `--agent`: `claude-code` (default), `opencode`, `codex`, `hermes` or `deepseek`
+- `--agent`: `claude-code` (default), `opencode`, `pi`, `hermes` or `deepseek`
 - `--mode`: `balanced` (Everyday, default), `economy` (Quick fixes), `attack` (Hard problems), `defend` (Careful changes)
 - `--build`: a published build, e.g. `unsloth/Qwen3.8-27B-GGUF`
 - `--zip`: save the files instead of installing them
@@ -112,7 +112,7 @@ opencode.json                               effort levels, sampling, step limit
 .opencode/agents/qwen3-8-27b-playbook-reviewer.md   a second pass on the diff
 ```
 
-In Claude Code, Codex and Hermes there is also `scripts/loop_guard.py`, wired in as a before-tool hook. Everything is plain files and stdlib Python. Nothing runs from the network, and `gates.py` never installs or edits anything.
+In Claude Code, OpenCode, Pi and Hermes there is also `scripts/loop_guard.py`, wired in as a before-tool hook (a plugin in OpenCode and Pi). Everything is plain files and stdlib Python. Nothing runs from the network, and `gates.py` never installs or edits anything.
 
 ## Then tune it to your repository ($5)
 
@@ -196,6 +196,11 @@ POST https://api.loreto.io/api/v1/harness/x402/file      {"prepare_id": "...", "
 ```
 
 Public repositories only. A harness that is not ready yet answers 409 and nothing is charged. Full walkthrough with a Python x402 client: [loreto.io/docs#x402](https://loreto.io/docs#x402). This MCP server does not sign payments.
+
+## Changes in 1.4.0
+
+- Pi replaces Codex. Codex now speaks only the Responses API, and a local vLLM server rejects what it sends, so it cannot reach an open model on your own machine. [Pi](https://pi.dev) talks to any OpenAI-compatible server; its harness registers your server and the model's window, output cap and sampling, and an extension runs the guard and the gates for the model.
+- The loop guard now blocks in Hermes too. Hermes reads a JSON answer from a hook, not an exit code, so the guard ran there and was ignored.
 
 ## Changes in 1.3.0
 

@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "loreto-mcp"
-version = "1.3.0"
-description = "Free harnesses for open models in Claude Code, OpenCode, Codex, Hermes and DeepSeek: break the loop, keep the model moving, hold it to your checks. Plus a $5 harness tuned to your own repository."
+version = "1.4.0"
+description = "Free harnesses for open models in Claude Code, OpenCode, Pi, Hermes and DeepSeek: break the loop, keep the model moving, hold it to your checks. Plus a $5 harness tuned to your own repository."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-keywords = ["loreto", "mcp", "harness", "claude-code", "codex", "cursor", "agents-md", "claude-md", "coding-agent", "model-context-protocol", "x402", "gitology", "knowledge-graph", "ontology", "anti-patterns", "deprecated-code", "code-health", "context-engineering"]
+keywords = ["loreto", "mcp", "harness", "claude-code", "pi", "cursor", "agents-md", "claude-md", "coding-agent", "model-context-protocol", "x402", "gitology", "knowledge-graph", "ontology", "anti-patterns", "deprecated-code", "code-health", "context-engineering"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
